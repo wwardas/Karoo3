@@ -281,10 +281,16 @@ private fun Tile(
             )
             Spacer(GlanceModifier.width(6.dp))
             Column(horizontalAlignment = Alignment.Start) {
-                // Cyfry jak w natywnych polach Karoo: Roboto (systemowa), Medium
+                // Cyfry jak w natywnych polach Karoo: Roboto Condensed (systemowa), Regular
                 Text(
                     text = count?.toString() ?: "–",
-                    style = TextStyle(color = fg, fontSize = layout.countSize, fontWeight = FontWeight.Medium),
+                    style = TextStyle(
+                        color = fg,
+                        fontSize = layout.countSize,
+                        fontWeight = FontWeight.Normal,
+                        fontFamily = KAROO_DIGITS,
+                    ),
+                    maxLines = 1,
                 )
                 if (layout.showLabel) {
                     // Etykieta jak nazwy pól Karoo: IBM Plex Sans

@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Monogram WW (jedna ciągła linia) – ikona rozszerzenia WWExtension -->
+<!-- Monogram WW – ikona rozszerzenia WWExtension (grupa "WWExt" w oknie wyboru pól).
+     Kształt wypełniony (bez obrysu): Karoo wyświetla ikony rozszerzeń z wypełnienia ścieżek. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.3"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M1.60,5.5 L4.20,18.5 L6.80,10 L9.40,18.5 L12.00,5.5 L14.60,18.5 L17.20,10 L19.80,18.5 L22.40,5.5" />
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M3.07,18.73L0.47,5.73L0.45,5.43L0.51,5.13L0.64,4.86L0.84,4.64L1.09,4.47L1.37,4.37L1.67,4.35L1.97,4.41L2.24,4.54L2.46,4.74L2.63,4.99L2.73,5.27L4.43,13.80L5.70,9.66L5.82,9.40L6.00,9.17L6.24,9.00L6.51,8.89L6.80,8.85L7.09,8.89L7.36,9.00L7.60,9.17L7.78,9.40L7.90,9.66L9.17,13.80L10.87,5.27L10.98,4.98L11.16,4.72L11.40,4.52L11.69,4.39L12.00,4.35L12.31,4.39L12.60,4.52L12.84,4.72L13.02,4.98L13.13,5.27L14.83,13.80L16.10,9.66L16.22,9.40L16.40,9.17L16.64,9.00L16.91,8.89L17.20,8.85L17.49,8.89L17.76,9.00L18.00,9.17L18.18,9.40L18.30,9.66L19.57,13.80L21.27,5.27L21.37,4.99L21.54,4.74L21.76,4.54L22.03,4.41L22.33,4.35L22.63,4.37L22.91,4.47L23.16,4.64L23.36,4.86L23.49,5.13L23.55,5.43L23.53,5.73L20.93,18.73L20.83,19.01L20.66,19.26L20.43,19.46L20.16,19.59L19.86,19.65L19.55,19.62L19.27,19.52L19.02,19.35L18.83,19.11L18.70,18.84L17.20,13.93L15.70,18.84L15.57,19.11L15.38,19.35L15.13,19.52L14.85,19.62L14.54,19.65L14.24,19.59L13.97,19.46L13.74,19.26L13.57,19.01L13.47,18.73L12.00,11.36L10.53,18.73L10.43,19.01L10.26,19.26L10.03,19.46L9.76,19.59L9.46,19.65L9.15,19.62L8.87,19.52L8.62,19.35L8.43,19.11L8.30,18.84L6.80,13.93L5.30,18.84L5.17,19.11L4.98,19.35L4.73,19.52L4.45,19.62L4.14,19.65L3.84,19.59L3.57,19.46L3.34,19.26L3.17,19.01Z" />
 </vector>
