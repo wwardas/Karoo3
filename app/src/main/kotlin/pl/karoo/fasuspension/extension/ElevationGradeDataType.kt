@@ -113,7 +113,7 @@ class ElevationGradeDataType(
     }
 
     private suspend fun render(context: Context, emitter: ViewEmitter, layout: ElevGradeLayout, d: ElevGrade) {
-        val result = glance.compose(context, DpSize.Unspecified) { ElevGradeCell(d, layout) }
+        val result = glance.compose(context, DpSize.Unspecified) { ElevGradeCell(context, d, layout) }
         emitter.updateView(result.remoteViews)
     }
 }
@@ -135,8 +135,8 @@ object ElevGradeFormat {
 /** Rozmiary w polu (dp / sp). Wielkość cyfr liczona przy każdym rysowaniu – patrz [ElevGradeCell]. */
 data class ElevGradeLayout(
     val iconSize: Dp,
-    /** Maksymalny rozmiar cyfr wynikający z wysokości pola [sp]. */
-    val maxValueSp: Float,
+    /** Wysokość dostępna na cyfry pod ikoną [dp]. */
+    val textHeightDp: Float,
     /** Szerokość całego pola dostępna na tekst [dp]. */
     val widthDp: Float,
 ) {
@@ -156,9 +156,7 @@ data class ElevGradeLayout(
 
             // Mała ikona przy górnej krawędzi (~24% wysokości), reszta pola na cyfry
             val icon = (h * 0.24f).coerceIn(12f, 24f)
-            // Wiersz tekstu ma ok. 1.17 rozmiaru czcionki (Roboto: wznoszenie 0.93 + zejście 0.24)
-            val maxValue = ((h - icon - 6f) / 1.17f).coerceIn(14f, 80f)
-            return ElevGradeLayout(icon.dp, maxValue, w - 8f)
+            return ElevGradeLayout(icon.dp, (h - icon - 8f).coerceAtLeast(12f), w - 8f)
         }
     }
 }
@@ -180,11 +178,14 @@ private object RobotoWidth {
     }.toFloat()
 }
 
-/** Jednostka "m"/"ft": 45% wielkości cyfr. */
-private const val UNIT_SCALE = 0.45f
+/** Znak %: wysokości małej litery "m" przy 45% wielkości cyfr (wys. "m" 0.53 em, wys. "%" 0.71 em). */
+private const val PERCENT_SCALE = 0.45f * 0.53f / 0.71f
 
-/** Znak %: tak mały, żeby miał wysokość litery "m" jednostki (wys. "m" 0.53 em, wys. "%" 0.71 em). */
-private const val PERCENT_SCALE = UNIT_SCALE * 0.53f / 0.71f
+/**
+ * Cyfry wyższe o 15% niż w zwykłym Roboto Condensed przy tej samej szerokości:
+ * czcionka ×1.15, a poziomo ściśnięta ×1/1.15.
+ */
+private const val STRETCH_Y = 1.15f
 
 /** Odstęp między wartościami (em). */
 private const val GAP_EM = 0.6f
@@ -198,48 +199,38 @@ private val FG: ColorProvider = androidx.glance.color.ColorProvider(day = Color.
 /** Morski odcień ikon z natywnych pól Karoo (dobrany ze zdjęcia ekranu). */
 private val ICON_TEAL: ColorProvider = ColorProvider(Color(0xFF2E8B7D))
 
-/**
- * Cyfry w natywnych polach Karoo to Roboto Condensed (węższe, „wyciągnięte w górę” Roboto),
- * wbudowane w Androida jako rodzina "sans-serif-condensed" – grubość Regular.
- */
-val KAROO_DIGITS = FontFamily("sans-serif-condensed")
-
-private fun valueStyle(sp: Float) =
-    TextStyle(color = FG, fontSize = sp.sp, fontWeight = FontWeight.Normal, fontFamily = KAROO_DIGITS)
-
-/** Mały dopisek ("m", "%") wyrównany do linii bazowej dużych cyfr. */
+/** Wartość jako obraz: Roboto Condensed wyciągnięte w pionie, barwione jak tekst (dzień/noc). */
 @Composable
-private fun Suffix(text: String, valueSp: Float, scale: Float) {
-    val sp = valueSp * scale
-    Text(
-        text = text,
-        style = TextStyle(color = FG, fontSize = sp.sp, fontWeight = FontWeight.Normal, fontFamily = KAROO_DIGITS),
-        maxLines = 1,
-        // Wiersz dużej czcionki ma głębsze zejście pod linię bazową – podnosimy mały tekst o różnicę
-        modifier = GlanceModifier.padding(bottom = ((valueSp - sp) * 0.25f).dp),
-    )
+private fun StretchedValue(context: Context, value: String, suffix: String, fontSp: Float, suffixScale: Float) {
+    val parts = buildList {
+        add(TextPart(value, fontSp, KAROO_DIGITS_TYPEFACE, 1f / STRETCH_Y))
+        if (suffix.isNotEmpty()) add(TextPart(suffix, fontSp * suffixScale, KAROO_DIGITS_TYPEFACE, 1f / STRETCH_Y))
+    }
+    PlexText(context, parts, FG, value + suffix)
 }
 
 @Composable
-private fun ElevGradeCell(d: ElevGrade, layout: ElevGradeLayout) {
-    val (elev, unit) = ElevGradeFormat.elevation(d)
+private fun ElevGradeCell(context: Context, d: ElevGrade, layout: ElevGradeLayout) {
+    // Wysokość bez jednostki, nachylenie z małym znakiem %
+    val elev = ElevGradeFormat.elevation(d).first
     val gradeNum = ElevGradeFormat.grade(d).removeSuffix("%")
 
-    // Szerokość obu wartości w em – na tej podstawie wspólna wielkość cyfr i podział szerokości pola
-    val elevEm = RobotoWidth.em(elev) + RobotoWidth.em(" $unit") * UNIT_SCALE
+    // Szerokość obu wartości w em (zwykłe Roboto Condensed) → wspólna wielkość i podział szerokości pola.
+    // Miejsce po dawnej jednostce " m" zostaje w rachunku, żeby szerokość cyfr się nie zmieniła.
+    val elevEm = RobotoWidth.em(elev) + RobotoWidth.em(" m") * 0.45f
     val gradeEm = RobotoWidth.em(gradeNum) + RobotoWidth.em("%") * PERCENT_SCALE
     val totalEm = elevEm + gradeEm + GAP_EM
-    val valueSp = minOf(layout.maxValueSp, layout.widthDp * 0.96f / totalEm).coerceAtLeast(12f)
+    val widthSp = layout.widthDp * 0.96f / totalEm
+    // Ta sama szerokość, ale czcionka większa o STRETCH_Y; obraz cyfr ma ok. 0.81 wysokości czcionki
+    val fontSp = minOf(widthSp * STRETCH_Y, layout.textHeightDp / 0.85f).coerceAtLeast(12f)
     val elevW = layout.widthDp * (elevEm + GAP_EM / 2) / totalEm
 
     Row(modifier = GlanceModifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Half(R.drawable.ic_elevation, "Wysokość", layout, GlanceModifier.width(elevW.dp).fillMaxHeight()) {
-            Text(text = elev, style = valueStyle(valueSp), maxLines = 1)
-            Suffix(" $unit", valueSp, UNIT_SCALE)
+            StretchedValue(context, elev, "", fontSp, 1f)
         }
         Half(R.drawable.ic_grade, "Nachylenie", layout, GlanceModifier.defaultWeight().fillMaxHeight()) {
-            Text(text = gradeNum, style = valueStyle(valueSp), maxLines = 1)
-            Suffix("%", valueSp, PERCENT_SCALE)
+            StretchedValue(context, gradeNum, "%", fontSp, PERCENT_SCALE)
         }
     }
 }

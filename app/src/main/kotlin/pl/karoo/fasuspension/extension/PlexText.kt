@@ -36,8 +36,11 @@ object PlexFont {
             .also { medium = it }
 }
 
-/** Fragment tekstu: treść, rozmiar w sp i krój. */
-data class TextPart(val text: String, val sizeSp: Float, val typeface: Typeface)
+/** Fragment tekstu: treść, rozmiar w sp, krój i poziome ściśnięcie (1 = bez zmian). */
+data class TextPart(val text: String, val sizeSp: Float, val typeface: Typeface, val scaleX: Float = 1f)
+
+/** Roboto Condensed – systemowa czcionka cyfr w polach Karoo. */
+val KAROO_DIGITS_TYPEFACE: Typeface = Typeface.create("sans-serif-condensed", Typeface.NORMAL)
 
 /** Rysuje fragmenty obok siebie na wspólnej linii bazowej (np. "245" + " m"). */
 fun renderTextBitmap(context: Context, parts: List<TextPart>): Bitmap {
@@ -47,6 +50,7 @@ fun renderTextBitmap(context: Context, parts: List<TextPart>): Bitmap {
             typeface = p.typeface
             textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, p.sizeSp, dm)
             color = AColor.WHITE
+            textScaleX = p.scaleX
         }
     }
     // Wysokość wg cyfr (bez zapasu na litery z ogonkami), żeby tekst był optycznie wyśrodkowany

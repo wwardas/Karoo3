@@ -27,6 +27,7 @@ import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.width
+import androidx.glance.text.FontFamily
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
@@ -51,6 +52,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import pl.karoo.fasuspension.R
+
+/** Cyfry jak w natywnych polach Karoo: Roboto Condensed (systemowa rodzina "sans-serif-condensed"). */
+private val KAROO_DIGITS = FontFamily("sans-serif-condensed")
 
 /** Stan obu zawieszeń w jednej chwili. null = brak danych z Karoo. */
 data class PanelState(
