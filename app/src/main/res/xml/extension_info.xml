@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExtensionInfo
+    displayName="@string/extension_name"
+    icon="@drawable/ic_fork"
+    id="fa-color"
+    scansDevices="false">
+
+    <!-- Pole łączone: widelec + damper, kolor pozycji + liczba zmian w treningu -->
+    <DataType
+        typeId="fa-color-panel"
+        displayName="@string/panel_name"
+        description="@string/panel_description"
+        graphical="true"
+        icon="@drawable/ic_fork" />
+
+    <!-- Widelec: Flight Attendant decyduje o pozycji na podstawie widelca -->
+    <DataType
+        typeId="fa-color-front"
+        displayName="@string/front_name"
+        description="@string/front_description"
+        graphical="true"
+        icon="@drawable/ic_fork" />
+
+    <!-- Tylny amortyzator (przydatny przy "split states") -->
+    <DataType
+        typeId="fa-color-rear"
+        displayName="@string/rear_name"
+        description="@string/rear_description"
+        graphical="true"
+        icon="@drawable/ic_shock" />
+</ExtensionInfo>

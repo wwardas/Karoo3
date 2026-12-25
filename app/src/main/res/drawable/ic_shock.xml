@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tylny amortyzator (damper) z modułem Flight Attendant i otworami oczek.
+     Sylwetka wygenerowana z załączonego zdjęcia (bez logotypów i napisów).
+     Jednolity kolor: barwa nadawana w kodzie przez ColorFilter.tint().
+     Proporcje szer./wys. = 0.396 (stała w Icons.kt). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="9.51dp"
+    android:height="24dp"
+    android:viewportWidth="9.51"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M2.90,0.40L2.45,0.47L2.10,0.73L1.89,1.08L1.49,2.41L0.92,3.02L0.64,3.21L0.52,3.52L0.42,5.40L0.47,6.14L0.40,6.84L0.68,7.43L0.40,13.22L0.42,13.38L0.80,13.81L0.85,13.97L0.82,14.47L0.68,14.91L0.66,15.91L0.78,16.07L0.99,16.14L1.08,16.28L0.99,18.24L0.78,18.45L0.78,18.57L0.94,18.81L0.85,20.84L0.92,21.57L0.82,22.84L0.97,23.22L1.23,23.58L2.64,23.58L3.04,23.27L3.18,23.01L3.26,21.45L3.37,21.22L3.49,18.88L3.70,18.69L3.66,18.50L3.52,18.38L3.61,16.43L3.70,16.28L4.03,16.17L4.11,16.02L4.15,14.94L4.08,14.75L4.08,14.25L4.15,13.99L4.58,13.57L4.72,11.21L4.81,11.16L5.73,11.35L7.69,11.33L8.07,11.19L8.19,11.09L8.26,10.88L8.47,9.37L8.94,9.23L9.09,7.72L9.04,7.15L8.68,6.63L8.31,6.58L7.93,6.23L7.72,5.78L7.69,3.52L7.55,3.14L7.01,2.64L6.23,2.12L5.47,1.98L4.55,1.98L4.48,1.91L4.37,1.20L4.13,0.80L3.66,0.54ZM1.41,21.92L1.67,21.92L1.86,22.07L2.15,23.03L1.84,23.39L1.44,23.34L1.11,23.01L1.04,22.30L1.08,22.18ZM4.37,2.36L4.44,2.59L4.32,4.41L4.20,4.46L4.15,4.41L4.22,2.43ZM2.81,0.78L2.95,0.85L3.11,1.01L3.14,1.18L3.30,1.27L3.33,1.67L3.23,1.93L3.11,2.05L3.00,2.08L2.90,2.24L2.62,2.34L2.43,2.29L2.08,1.91L2.08,1.34L2.38,0.90L2.62,0.78Z" />
+</vector>

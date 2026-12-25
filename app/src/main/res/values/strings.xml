@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">FA Suspension Color</string>
+    <string name="extension_name">FA Color</string>
+    <string name="panel_name">FA Widelec + Damper</string>
+    <string name="panel_description">Dwie kolorowe kratki z pozycją widelca i dampera (zielony Open, pomarańczowy Pedal, czerwony Lock) i liczbą zmian w treningu</string>
+    <string name="front_name">FA Widelec (kolor)</string>
+    <string name="front_description">Pozycja widelca Flight Attendant: zielony Open, pomarańczowy Pedal, czerwony Lock</string>
+    <string name="rear_name">FA Amortyzator (kolor)</string>
+    <string name="rear_description">Pozycja tylnego amortyzatora Flight Attendant: zielony Open, pomarańczowy Pedal, czerwony Lock</string>
+</resources>
