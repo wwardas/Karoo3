@@ -17,18 +17,16 @@ jobs:
       TOKEN: ${{ secrets.GITHUB_TOKEN }}
       BUILD_NUMBER: ${{ github.run_number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
           cache: gradle
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
-
+      # Android SDK jest już zainstalowany na maszynach GitHuba (ANDROID_HOME)
       - name: Kompilacja
         run: |
           chmod +x gradlew
