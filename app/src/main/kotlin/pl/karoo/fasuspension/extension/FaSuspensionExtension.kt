@@ -14,7 +14,9 @@ class FaSuspensionExtension : KarooExtension("fa-color", "1.0") {
     override val types by lazy {
         listOf(
             // Pole łączone: widelec + damper, kolory pozycji i liczba zmian
-            SuspensionPanelDataType(karooSystem, extension),
+            SuspensionPanelDataType(karooSystem, extension, "fa-color-panel", PanelMode.AUTO),
+            SuspensionPanelDataType(karooSystem, extension, "fa-color-panel-small", PanelMode.SMALL),
+            SuspensionPanelDataType(karooSystem, extension, "fa-color-panel-large", PanelMode.LARGE),
             SuspensionColorDataType(
                 karooSystem = karooSystem,
                 extension = extension,

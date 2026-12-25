@@ -13,6 +13,20 @@
         graphical="true"
         icon="@drawable/ic_fork" />
 
+    <DataType
+        typeId="fa-color-panel-small"
+        displayName="@string/panel_small_name"
+        description="@string/panel_small_description"
+        graphical="true"
+        icon="@drawable/ic_fork" />
+
+    <DataType
+        typeId="fa-color-panel-large"
+        displayName="@string/panel_large_name"
+        description="@string/panel_large_description"
+        graphical="true"
+        icon="@drawable/ic_fork" />
+
     <!-- Widelec: Flight Attendant decyduje o pozycji na podstawie widelca -->
     <DataType
         typeId="fa-color-front"

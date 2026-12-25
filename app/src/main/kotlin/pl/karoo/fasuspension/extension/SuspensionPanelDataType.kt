@@ -70,7 +70,9 @@ data class PanelState(
 class SuspensionPanelDataType(
     private val karooSystem: KarooSystemService,
     extension: String,
-) : DataTypeImpl(extension, TYPE_ID) {
+    typeId: String,
+    private val mode: PanelMode,
+) : DataTypeImpl(extension, typeId) {
 
     private val glance = GlanceRemoteViews()
 
@@ -115,7 +117,7 @@ class SuspensionPanelDataType(
 
     override fun startView(context: Context, config: ViewConfig, emitter: ViewEmitter) {
         emitter.onNext(UpdateGraphicConfig(showHeader = false))
-        val layout = PanelLayout.from(context, config)
+        val layout = PanelLayout.from(context, config, mode)
 
         val job = CoroutineScope(Dispatchers.IO).launch {
             if (config.preview) {
@@ -136,12 +138,11 @@ class SuspensionPanelDataType(
     }
 
     private suspend fun render(context: Context, emitter: ViewEmitter, layout: PanelLayout, s: PanelState) {
-        val result = glance.compose(context, layout.size) { SuspensionPanel(s, layout) }
+        val result = glance.compose(context, DpSize.Unspecified) { SuspensionPanel(s, layout) }
         emitter.updateView(result.remoteViews)
     }
 
     companion object {
-        const val TYPE_ID = "fa-color-panel"
         private val PREVIEW_STATE = PanelState(frontRaw = 0, rearRaw = 1, frontCount = 12, rearCount = 9)
     }
 }
@@ -156,8 +157,20 @@ object Icons {
 }
 
 /** Rozmiary elementów liczone z wielkości pola na stronie danych. */
+/** Wariant pola wybierany na liście pól Karoo. */
+enum class PanelMode {
+    /** Sam dobiera: mała forma w polu węższym niż cały ekran albo niskim, duża w pełnej szerokości. */
+    AUTO,
+
+    /** Zawsze mała forma: ikona + licznik. */
+    SMALL,
+
+    /** Zawsze duża forma: ikona + licznik + nazwa pozycji (jeśli się zmieści). */
+    LARGE,
+}
+
+/** Rozmiary elementów liczone z wielkości pola na stronie danych. */
 data class PanelLayout(
-    val size: DpSize,
     val horizontal: Boolean,
     /** Wysokość ikony; szerokość = wysokość × proporcje danej ikony (patrz [Icons]). */
     val iconHeight: Dp,
@@ -166,21 +179,49 @@ data class PanelLayout(
 ) {
     companion object {
         private const val GAP_DP = 3f
+        private const val GRID = 60f // Karoo dzieli stronę danych na siatkę 60 × 60
 
-        fun from(context: Context, config: ViewConfig): PanelLayout {
-            val density = context.resources.displayMetrics.density
-            val w = config.viewSize.first / density
-            val h = config.viewSize.second / density
+        fun from(context: Context, config: ViewConfig, mode: PanelMode): PanelLayout {
+            val dm = context.resources.displayMetrics
+            val density = dm.density
+            val (cols, rows) = config.gridSize
+
+            // Rozmiar pola: z viewSize, ale nie większy niż wynika z części siatki, którą pole zajmuje.
+            // Chroni przed sytuacją, gdy pole 1/2 szerokości dostaje rozmiar całego ekranu.
+            var wPx = config.viewSize.first.toFloat()
+            var hPx = config.viewSize.second.toFloat()
+            if (cols in 1..59) wPx = minOf(wPx.takeIf { it > 0 } ?: Float.MAX_VALUE, dm.widthPixels * cols / GRID)
+            if (rows in 1..59) hPx = minOf(hPx.takeIf { it > 0 } ?: Float.MAX_VALUE, dm.heightPixels * rows / GRID)
+            val w = wPx / density
+            val h = hPx / density
+
+            Log.i(
+                FaSuspensionExtension.TAG,
+                "layout mode=$mode grid=$cols×$rows viewSize=${config.viewSize} screen=${dm.widthPixels}×${dm.heightPixels} " +
+                    "density=$density → ${w.toInt()}×${h.toInt()} dp",
+            )
+
             // Szerokie pole → kratki obok siebie; wąskie i wysokie → jedna nad drugą
             val horizontal = w >= h
             val tileW = if (horizontal) (w - GAP_DP) / 2 else w
             val tileH = if (horizontal) h else (h - GAP_DP) / 2
-            val showLabel = tileH >= 64f
+
+            val showLabel = when (mode) {
+                PanelMode.SMALL -> false
+                PanelMode.LARGE -> tileH >= 44f
+                // Auto: duża forma tylko w polu na całą szerokość i odpowiednio wysokim
+                PanelMode.AUTO -> cols >= 60 && tileH >= 64f
+            }
+
             // Ikony są wąskie i wysokie, więc mogą zająć prawie całą wysokość kratki
-            val icon = minOf(tileH - 8f, tileW * 0.35f / Icons.MAX_ASPECT).coerceIn(16f, 80f)
-            val count = minOf(config.textSize * 0.75f, tileH * if (showLabel) 0.4f else 0.55f).coerceIn(12f, 48f)
+            val iconShare = if (showLabel) 0.35f else 0.28f
+            val icon = minOf(tileH - 8f, tileW * iconShare / Icons.MAX_ASPECT).coerceIn(14f, 80f)
+            val count = minOf(
+                config.textSize * if (showLabel) 0.75f else 0.6f,
+                tileH * if (showLabel) 0.4f else 0.55f,
+                tileW * 0.22f, // 2 cyfry + ikona muszą się zmieścić w szerokości kratki
+            ).coerceIn(11f, 48f)
             return PanelLayout(
-                size = DpSize(w.dp, h.dp),
                 horizontal = horizontal,
                 iconHeight = icon.dp,
                 countSize = count.sp,
