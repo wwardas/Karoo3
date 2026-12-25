@@ -69,7 +69,7 @@ do aplikacji Hammerhead Companion (instaluje APK na Karoo).
 
 ## 3. Dodanie pola
 
-Profile → wybierz profil → strona danych → dodaj pole → kategoria **FA Color** →
+Profile → wybierz profil → strona danych → dodaj pole → kategoria **WWExt** →
 **FA Widelec + Damper**. Układ dopasowuje się do rozmiaru pola: w małym są ikona i licznik,
 w większym dochodzi nazwa pozycji. W edytorze strony widać przykładowy podgląd.
 Ikony widelca i dampera (`res/drawable/ic_fork.xml`, `ic_shock.xml`) to jednokolorowe sylwetki

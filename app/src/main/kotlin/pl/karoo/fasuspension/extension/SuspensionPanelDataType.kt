@@ -138,7 +138,7 @@ class SuspensionPanelDataType(
     }
 
     private suspend fun render(context: Context, emitter: ViewEmitter, layout: PanelLayout, s: PanelState) {
-        val result = glance.compose(context, DpSize.Unspecified) { SuspensionPanel(s, layout) }
+        val result = glance.compose(context, DpSize.Unspecified) { SuspensionPanel(context, s, layout) }
         emitter.updateView(result.remoteViews)
     }
 
@@ -232,23 +232,23 @@ data class PanelLayout(
 }
 
 @Composable
-private fun SuspensionPanel(s: PanelState, layout: PanelLayout) {
+private fun SuspensionPanel(context: Context, s: PanelState, layout: PanelLayout) {
     val front = SuspensionState.fromRaw(s.frontRaw)
     val rear = SuspensionState.fromRaw(s.rearRaw)
     if (layout.horizontal) {
         Row(modifier = GlanceModifier.fillMaxSize()) {
-            Tile(Icons.FORK, "Widelec", front, s.frontRaw, s.frontCount, layout,
+            Tile(context, Icons.FORK, "Widelec", front, s.frontRaw, s.frontCount, layout,
                 GlanceModifier.defaultWeight().fillMaxHeight())
             Spacer(GlanceModifier.width(3.dp))
-            Tile(Icons.SHOCK, "Damper", rear, s.rearRaw, s.rearCount, layout,
+            Tile(context, Icons.SHOCK, "Damper", rear, s.rearRaw, s.rearCount, layout,
                 GlanceModifier.defaultWeight().fillMaxHeight())
         }
     } else {
         Column(modifier = GlanceModifier.fillMaxSize()) {
-            Tile(Icons.FORK, "Widelec", front, s.frontRaw, s.frontCount, layout,
+            Tile(context, Icons.FORK, "Widelec", front, s.frontRaw, s.frontCount, layout,
                 GlanceModifier.defaultWeight().fillMaxWidth())
             Spacer(GlanceModifier.height(3.dp))
-            Tile(Icons.SHOCK, "Damper", rear, s.rearRaw, s.rearCount, layout,
+            Tile(context, Icons.SHOCK, "Damper", rear, s.rearRaw, s.rearCount, layout,
                 GlanceModifier.defaultWeight().fillMaxWidth())
         }
     }
@@ -256,6 +256,7 @@ private fun SuspensionPanel(s: PanelState, layout: PanelLayout) {
 
 @Composable
 private fun Tile(
+    context: Context,
     icon: Icons.Icon,
     description: String,
     state: SuspensionState,
@@ -280,15 +281,14 @@ private fun Tile(
             )
             Spacer(GlanceModifier.width(6.dp))
             Column(horizontalAlignment = Alignment.Start) {
+                // Cyfry jak w natywnych polach Karoo: Roboto (systemowa), Medium
                 Text(
                     text = count?.toString() ?: "–",
-                    style = TextStyle(color = fg, fontSize = layout.countSize, fontWeight = FontWeight.Bold),
+                    style = TextStyle(color = fg, fontSize = layout.countSize, fontWeight = FontWeight.Medium),
                 )
                 if (layout.showLabel) {
-                    Text(
-                        text = state.label,
-                        style = TextStyle(color = fg, fontSize = 11.sp, fontWeight = FontWeight.Medium),
-                    )
+                    // Etykieta jak nazwy pól Karoo: IBM Plex Sans
+                    PlexText(context, listOf(TextPart(state.label, 11f, PlexFont.medium(context))), fg, state.label)
                 }
             }
         }

@@ -1,12 +1,14 @@
 <resources>
-    <string name="app_name">FA Suspension Color</string>
-    <string name="extension_name">FA Color</string>
+    <string name="app_name">WWExtension</string>
+    <string name="extension_name">WWExt</string>
     <string name="panel_name">FA Widelec + Damper (auto)</string>
     <string name="panel_description">Dwie kolorowe kratki z pozycją widelca i dampera (zielony Open, pomarańczowy Pedal, czerwony Lock) i liczbą zmian w treningu</string>
     <string name="panel_small_name">FA Widelec + Damper (mały)</string>
     <string name="panel_small_description">Zawsze mała forma: ikona i liczba zmian w kolorowych kratkach. Do pól 1/2 i mniejszych.</string>
     <string name="panel_large_name">FA Widelec + Damper (duży)</string>
     <string name="panel_large_description">Zawsze duża forma: ikona, liczba zmian i nazwa pozycji (Open / Pedal / Lock).</string>
+    <string name="elev_grade_name">Wysokość + Nachylenie (mały)</string>
+    <string name="elev_grade_description">Natywne wartości Elevation i Grade obok siebie, w polu 1/2. Bez kolorów, nachylenie w %.</string>
     <string name="front_name">FA Widelec (kolor)</string>
     <string name="front_description">Pozycja widelca Flight Attendant: zielony Open, pomarańczowy Pedal, czerwony Lock</string>
     <string name="rear_name">FA Amortyzator (kolor)</string>

@@ -49,7 +49,7 @@ do Hammerhead Companion.
 ## Część C – dodanie pola na ekran
 
 1. Na Karoo: **Profile** → wybierz profil (np. MTB) → strona danych → dodaj pole.
-2. Kategoria **FA Color** → **FA Widelec + Damper** (lub pojedyncze pola: widelec / amortyzator).
+2. Kategoria **WWExt** → **FA Widelec + Damper** (lub pojedyncze pola: widelec / amortyzator).
 3. Ustaw rozmiar pola. Mała kratka pokazuje ikonę i licznik zmian, większa także nazwę pozycji.
 
 ## Część D – jednorazowa kalibracja kolorów

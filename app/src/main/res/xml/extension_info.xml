@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ExtensionInfo
     displayName="@string/extension_name"
-    icon="@drawable/ic_fork"
-    id="fa-color"
+    icon="@drawable/ic_ww"
+    id="wwext"
     scansDevices="false">
+
+    <!-- Wysokość + nachylenie (natywne pola Karoo) w jednym małym polu -->
+    <DataType
+        typeId="ww-elev-grade"
+        displayName="@string/elev_grade_name"
+        description="@string/elev_grade_description"
+        graphical="true"
+        icon="@drawable/ic_elevation" />
 
     <!-- Pole łączone: widelec + damper, kolor pozycji + liczba zmian w treningu -->
     <DataType

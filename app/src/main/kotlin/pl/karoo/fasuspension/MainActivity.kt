@@ -13,7 +13,7 @@ class MainActivity : Activity() {
             TextView(this).apply {
                 gravity = Gravity.CENTER
                 textSize = 18f
-                text = "FA Suspension Color\n\nDodaj pole \"FA Widelec (kolor)\" na stronie danych w profilu jazdy."
+                text = "WWExtension\n\nPola danych znajdziesz w kategorii \"WWExt\" na stronie danych w profilu jazdy."
             },
         )
     }

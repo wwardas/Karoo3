@@ -9,7 +9,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "pl.karoo.fasuspension"
+        applicationId = "pl.karoo.wwextension"
         minSdk = 23
         targetSdk = 34
         // Na GitHubie numer kolejnej kompilacji podbija wersję, więc nowa wersja instaluje się na starej
